@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Список задач</title>
+  <meta name="description" content="Простой список задач: добавляйте, отмечайте и&nbsp;удаляйте. Всё сохраняется в&nbsp;браузере." />
+  <meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232F5D50'/%3E%3Cpath d='M10 16.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500&family=Lora:wght@500&display=swap" rel="stylesheet" />
+  <!-- Иконки не блокируют отрисовку: галочка чекбокса нарисована в CSS и не зависит от CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <p class="head__date" id="today"></p>
+      <h1 class="head__title">Список задач</h1>
+    </header>
+
+    <section class="card" aria-label="Задачи">
+      <form class="add" id="new-task" autocomplete="off">
+        <i class="ph ph-plus add__icon" aria-hidden="true"></i>
+        <label class="visually-hidden" for="new-task-input">Новая задача</label>
+        <input class="add__input" id="new-task-input" type="text" maxlength="200" placeholder="Что&nbsp;нужно сделать?" enterkeyhint="done" />
+        <button class="add__btn" type="submit">Добавить</button>
+      </form>
+
+      <ul class="list" id="task-list" aria-label="Список задач"></ul>
+
+      <div class="empty" id="empty" hidden>
+        <p class="empty__title" id="empty-title"></p>
+        <p class="empty__text" id="empty-text"></p>
+      </div>
+
+      <footer class="foot" id="list-footer" hidden>
+        <p class="visually-hidden" id="counter" aria-live="polite"></p>
+        <nav class="filters" aria-label="Фильтр задач">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">Все <span class="filter__count"></span></button>
+          <button class="filter" type="button" data-filter="active" aria-pressed="false">Активные <span class="filter__count"></span></button>
+          <button class="filter" type="button" data-filter="done" aria-pressed="false">Выполненные <span class="filter__count"></span></button>
+        </nav>
+        <button class="foot__clear" id="clear-done" type="button" hidden>Очистить выполненные</button>
+      </footer>
+    </section>
+
+    <p class="hint">Изменить задачу: двойной клик или&nbsp;карандаш. Всё хранится в&nbsp;браузере.</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-text"></span>
+    <button class="toast__undo" id="toast-undo" type="button">Отменить</button>
+  </div>
+
+  <template id="task-template">
+    <li class="task">
+      <div class="task__inner">
+        <label class="task__checkbox">
+          <input class="task__check" type="checkbox" />
+          <span class="task__box" aria-hidden="true"></span>
+        </label>
+        <span class="task__title"></span>
+        <div class="task__actions">
+          <button class="task__btn task__edit-btn" type="button" aria-label="Изменить задачу" title="Изменить"><i class="ph ph-pencil-simple" aria-hidden="true"></i></button>
+          <button class="task__btn task__delete" type="button" aria-label="Удалить задачу" title="Удалить"><i class="ph ph-trash" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
